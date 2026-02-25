@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title or 'Flask App' }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <hr>
+    <a href="/">Главная</a> |
+    <a href="/users">Пользователи</a> |
+    <a href="/games">Игры</a>
+    <hr>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

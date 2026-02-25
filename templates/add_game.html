@@ -1,0 +1,10 @@
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {{ form.title.label }} {{ form.title() }}<br>
+    {{ form.description.label }} {{ form.description() }}<br>
+    {{ form.release_year.label }} {{ form.release_year() }}<br>
+    {{ form.submit() }}
+</form>
+{% for message in form.errors.values() %}
+    <p style="color:red">{{ message[0] }}</p>
+{% endfor %}

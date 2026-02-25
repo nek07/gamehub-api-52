@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Games</h2>
+
+<form method="get">
+    <label>Filter by user:</label>
+    <select name="user_id" onchange="this.form.submit()">
+        <option value="">Все</option>
+
+        {% for u in users %}
+        <option value="{{ u.id }}" {% if selected_user == u.id|string %}selected{% endif %}>
+            {{ u.username }}
+        </option>
+        {% endfor %}
+    </select>
+</form>
+
+<br>
+
+<table border="1" cellspacing="0" cellpadding="6">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Владелец</th>
+    </tr>
+
+    {% for g in games %}
+    <tr>
+        <td>{{ g.id }}</td>
+        <td>{{ g.title }}</td>
+        <td>{{ g.owner.username }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
